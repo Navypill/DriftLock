@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+		<meta name="theme-color" content="#090a0e" />
+		<meta name="description" content="DriftLock, a top-down twin-stick arena shooter." />
+		<title>DriftLock</title>
+		<link rel="stylesheet" href="/src/styles/main.css" />
+	</head>
+	<body>
+		<main class="game-shell">
+			<canvas id="game-canvas" aria-label="DriftLock arena"></canvas>
+			<header class="hud" aria-label="Game HUD">
+				<section class="hud-card hud-stats" aria-live="polite">
+					<div class="stat-block"><span class="stat-label">Score</span><strong id="score-display">0</strong></div>
+					<span class="hud-divider"></span>
+					<div class="stat-block"><span class="stat-label">Mult</span><strong id="mult-display" class="mult-value">1x</strong></div>
+					<span class="hud-divider"></span>
+					<div class="stat-block"><span class="stat-label">Best</span><strong id="highscore-display">0</strong></div>
+					<span class="hud-divider"></span>
+					<div class="stat-block"><span class="stat-label">Wave</span><strong id="wave-display">1</strong></div>
+					<span class="hud-divider"></span>
+					<div class="stat-block"><span class="stat-label">Hull</span><strong id="hull-display">3/3</strong></div>
+				</section>
+				<nav class="hud-card hud-actions" aria-label="Game controls">
+					<button id="autofire-btn" type="button" aria-pressed="true">Auto: ON</button>
+					<button id="pause-btn" type="button" aria-label="Pause game" aria-pressed="false">
+						<svg id="pause-icon-bars" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+						<svg id="pause-icon-play" class="is-hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5z"/></svg>
+					</button>
+					<button id="reset-btn" type="button">Reset</button>
+				</nav>
+			</header>
+			<div id="powerup-hud" class="powerup-hud" aria-label="Active power-ups"></div>
+			<div id="left-stick-zone" class="stick-zone" aria-label="Movement Stick">
+				<div class="stick-base"></div><div id="left-stick-puck" class="stick-puck"></div>
+			</div>
+			<div id="right-stick-zone" class="stick-zone" aria-label="Facing and Aim Stick">
+				<div class="stick-base right-base"></div><div id="right-stick-puck" class="stick-puck right-puck"></div>
+			</div>
+			<div id="gameover-overlay" class="gameover-overlay is-hidden" role="dialog" aria-modal="true" aria-label="Game Over">
+				<div class="gameover-card">
+					<h2>WRECKED</h2>
+					<p id="gameover-summary">Wave 1 • Score 0</p>
+					<span class="gameover-prompt">Tap anywhere to restart</span>
+				</div>
+			</div>
+			<div id="pause-menu" class="pause-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+				<section class="pause-card">
+					<p class="pause-eyebrow">DriftLock</p>
+					<h2 id="pause-title">PAUSED</h2>
+					<label class="stick-mode-setting" for="stick-mode-select">
+						<span>Dual-stick control</span>
+						<select id="stick-mode-select">
+							<option value="fixed">Fixed</option>
+							<option value="float-left">Float Left</option>
+							<option value="float-right">Float Right</option>
+							<option value="float-both">Float Both</option>
+						</select>
+					</label>
+					<label class="stick-opacity-setting" for="stick-opacity-slider">
+						<span>Stick opacity</span>
+						<output id="stick-opacity-value" for="stick-opacity-slider">75%</output>
+						<input id="stick-opacity-slider" type="range" min="15" max="100" step="5" value="75">
+					</label>
+					<div class="pause-actions">
+						<button id="resume-btn" class="pause-action primary" type="button">Resume</button>
+						<button id="restart-run-btn" class="pause-action" type="button">Restart Run</button>
+					</div>
+				</section>
+			</div>
+		</main>
+		<script type="module" src="/src/main.js"></script>
+	</body>
+</html>

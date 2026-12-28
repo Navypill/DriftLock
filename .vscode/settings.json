@@ -1,0 +1,12 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "pnpm": true,
+        "/^node --check src/config/tuning\\.js; if \\(\\$LASTEXITCODE -ne 0\\) \\{ exit \\$LASTEXITCODE \\}; node --check src/core/gameState\\.js; if \\(\\$LASTEXITCODE -ne 0\\) \\{ exit \\$LASTEXITCODE \\}; node --check src/core/controls\\.js; if \\(\\$LASTEXITCODE -ne 0\\) \\{ exit \\$LASTEXITCODE \\}; node --check src/buggy/driftPhysics\\.js$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "ForEach-Object": true,
+        "Copy-Item": true,
+        "npm run build": true
+    }
+}
